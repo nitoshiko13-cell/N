@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N | 金運の器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C4993A;--gold-light:#E2C06A;--gold-dim:#7A6020;
+  --black:#08080A;--surface:#0F0F0C;--surface2:#161613;
+  --text:#EAE2D2;--text-mid:#9A8E7A;--text-dim:#4A4540;
+  --border:rgba(196,153,58,0.18);--border-mid:rgba(196,153,58,0.4);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);color:var(--text);
+  font-family:'Noto Sans JP',sans-serif;font-weight:300;
+  line-height:1.9;overflow-x:hidden;font-size:20px;
+  /* 日本語の自然な改行 */
+  word-break:normal;
+  overflow-wrap:break-word;
+  line-break:strict;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* NAV — 固定なし、一度だけ */
+.site-header{
+  text-align:center;
+  padding:3rem 2rem 1rem;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:300;letter-spacing:0.3em;color:var(--gold);
+  display:inline-block;
+}
+
+/* HERO */
+.hero{
+  min-height:80vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:4rem 2rem 5rem;
+}
+.hero-tag{
+  font-size:0.72rem;letter-spacing:0.42em;color:var(--gold-dim);
+  margin-bottom:2rem;text-transform:uppercase;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,3.6rem);
+  font-weight:300;line-height:1.2;letter-spacing:0.03em;margin-bottom:1.8rem;
+}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-rule{width:48px;height:1px;background:var(--gold-dim);margin:0 auto 2rem;opacity:0.5}
+.hero-sub{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(1rem,2vw,1.15rem);
+  font-weight:200;color:var(--text-mid);
+  max-width:420px;line-height:2.4;
+  text-align:center;
+}
+
+/* COPY */
+.copy-section{max-width:680px;margin:0 auto;padding:4rem 2.5rem 6rem}
+.copy-block{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(1.05rem,1.8vw,1.2rem);
+  font-weight:200;line-height:2.7;color:var(--text-mid);
+  opacity:0;transform:translateY(18px);
+  transition:opacity 0.9s ease,transform 0.9s ease;
+  text-align:justify;
+  text-justify:inter-ideograph;
+}
+.copy-block.vis{opacity:1;transform:translateY(0)}
+.copy-block p{margin-bottom:2rem}
+.copy-block p:last-child{margin-bottom:0}
+.copy-em{color:var(--text);font-weight:300}
+.copy-gold{color:var(--gold)}
+.copy-rule{
+  width:1px;height:56px;
+  background:linear-gradient(to bottom,transparent,var(--gold-dim),transparent);
+  margin:3rem auto;
+}
+.copy-select{
+  border-left:2px solid var(--gold-dim);
+  padding:1.5rem 1.8rem;margin:2.5rem 0;
+  background:rgba(196,153,58,0.03);
+  line-height:2.8;
+}
+.copy-close{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(1.05rem,1.8vw,1.2rem);
+  font-weight:300;color:var(--text);
+  margin-top:2.5rem;
+  display:block;
+}
+
+/* DIAGNOSIS */
+.diagnosis{padding:2rem 2.5rem 8rem}
+.diag-head{
+  text-align:center;margin-bottom:3.5rem;
+  opacity:0;transform:translateY(14px);
+  transition:opacity 0.8s ease,transform 0.8s ease;
+}
+.diag-head.vis{opacity:1;transform:translateY(0)}
+.diag-tag{
+  display:inline-block;font-size:0.7rem;letter-spacing:0.38em;
+  color:var(--gold-dim);border:0.5px solid var(--gold-dim);
+  padding:0.3rem 1.1rem;margin-bottom:1.4rem;text-transform:uppercase;
+}
+.diag-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,3rem);
+  font-weight:300;letter-spacing:0.05em;color:var(--text);
+}
+
+/* FORM */
+.form-wrap{
+  max-width:520px;margin:0 auto 4rem;
+  opacity:0;transform:translateY(14px);
+  transition:opacity 0.8s ease 0.1s,transform 0.8s ease 0.1s;
+}
+.form-wrap.vis{opacity:1;transform:translateY(0)}
+.form-card{
+  background:var(--surface);border:0.5px solid var(--border);
+  padding:2.6rem;position:relative;
+}
+.form-card::before{
+  content:'';position:absolute;top:-1px;left:15%;right:15%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.form-label{
+  display:block;font-size:0.78rem;letter-spacing:0.3em;
+  color:var(--gold-dim);margin-bottom:1.3rem;
+}
+.date-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.1rem}
+.date-col{display:flex;flex-direction:column;gap:0.38rem}
+.date-sub{font-size:0.7rem;letter-spacing:0.18em;color:var(--text-dim)}
+.date-input{
+  background:var(--surface2);border:0.5px solid var(--border);
+  color:var(--text);font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;padding:0.8rem 0.5rem;
+  text-align:center;outline:none;width:100%;
+  transition:border-color 0.3s;-moz-appearance:textfield;
+}
+.date-input::-webkit-outer-spin-button,
+.date-input::-webkit-inner-spin-button{-webkit-appearance:none}
+.date-input:focus{border-color:var(--gold-dim)}
+.date-input::placeholder{color:#2A2820;font-size:1.7rem}
+.date-input.error{border-color:rgba(160,60,60,0.6)!important}
+.cal-toggle{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  font-size:0.75rem;letter-spacing:0.18em;color:var(--text-dim);
+  cursor:pointer;margin-top:0.7rem;background:none;border:none;
+  padding:0;transition:color 0.25s;
+}
+.cal-toggle:hover{color:var(--gold-dim)}
+.cal-toggle svg{width:14px;height:14px;fill:currentColor}
+.cal-picker{display:none;margin-top:0.9rem}
+.cal-picker.open{display:block}
+.cal-picker input[type="date"]{
+  background:var(--surface2);border:0.5px solid var(--border);
+  color:var(--text);font-family:'Noto Sans JP',sans-serif;
+  font-size:1rem;font-weight:300;padding:0.75rem 1rem;
+  outline:none;width:100%;cursor:pointer;color-scheme:dark;
+}
+
+/* BUBBLE */
+.bubble-wrap{
+  display:flex;justify-content:center;padding:3rem 0 2rem;
+  opacity:0;transform:translateY(10px);
+  transition:opacity 0.9s ease 0.2s,transform 0.9s ease 0.2s;
+}
+.bubble-wrap.vis{opacity:1;transform:translateY(0)}
+.bubble{
+  width:220px;height:220px;border-radius:50%;
+  position:relative;cursor:pointer;
+  user-select:none;-webkit-user-select:none;flex-shrink:0;
+}
+.bubble-film{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(196,153,58,0.5);transition:border-color 0.3s;
+}
+.bubble-film::before{
+  content:'';position:absolute;inset:6px;border-radius:50%;
+  border:0.5px solid rgba(196,153,58,0.2);
+}
+.bubble-film::after{
+  content:'';position:absolute;inset:16px;border-radius:50%;
+  border:0.5px solid rgba(196,153,58,0.1);
+}
+.bubble-sheen{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.bubble-sheen::before{
+  content:'';position:absolute;top:9%;left:13%;
+  width:30%;height:20%;border-radius:50%;
+  background:rgba(196,153,58,0.09);transform:rotate(-30deg);
+}
+.bubble-sheen::after{
+  content:'';position:absolute;bottom:20%;right:15%;
+  width:16%;height:12%;border-radius:50%;
+  background:rgba(196,153,58,0.05);
+}
+.bubble-fill{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.bubble-fill-inner{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(196,153,58,0.25) 0%,rgba(196,153,58,0) 0%);
+  transition:background 0.04s linear;
+}
+.bubble-glow{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(196,153,58,0) 0%,rgba(196,153,58,0) 100%);
+  transition:background 0.04s linear;
+}
+.bubble-text{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:1.2rem;z-index:2;pointer-events:none;
+}
+.bubble-label{
+  font-family:'Noto Serif JP',serif;
+  font-size:0.95rem;font-weight:200;
+  letter-spacing:0.2em;color:var(--gold-light);line-height:2.1;
+}
+@keyframes burst{
+  0%{transform:scale(1);opacity:1}
+  40%{transform:scale(1.2);opacity:0.6}
+  70%{transform:scale(1.42);opacity:0.25}
+  100%{transform:scale(1.6);opacity:0}
+}
+.bubble.bursting{animation:burst 0.45s ease-out forwards;pointer-events:none}
+.particle{
+  position:absolute;border-radius:50%;pointer-events:none;
+  animation:pfly 0.6s ease-out forwards;
+}
+@keyframes pfly{
+  0%{opacity:0.8;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0.2)}
+}
+
+/* RESULT */
+#result-section{
+  display:none;max-width:520px;margin:0 auto;
+  animation:riseIn 0.9s ease both;
+}
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.result-card{
+  background:var(--surface);border:0.5px solid var(--border-mid);
+  padding:2.6rem;position:relative;margin-bottom:1.2rem;
+}
+.result-card::before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.result-card::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+}
+.result-top{display:flex;align-items:center;gap:1.6rem;margin-bottom:1.5rem}
+.result-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:7rem;font-weight:300;color:var(--gold);line-height:1;flex-shrink:0;
+}
+.result-name{
+  font-family:'Noto Serif JP',serif;
+  font-size:1.4rem;font-weight:300;color:var(--text);line-height:1.5;
+}
+.result-sub{font-size:0.78rem;letter-spacing:0.22em;color:var(--text-dim);margin-top:0.35rem}
+.result-divider{width:100%;height:0.5px;background:var(--border);margin:1.5rem 0}
+.result-body{
+  font-family:'Noto Serif JP',serif;
+  font-size:1.1rem;font-weight:200;line-height:2.6;color:var(--text-mid);
+  text-align:justify;text-justify:inter-ideograph;
+  line-break:strict;
+}
+.result-gold{color:var(--gold-light);font-weight:300}
+.result-trap{
+  margin-top:1.6rem;padding:1.2rem 1.5rem;
+  border-left:2px solid var(--gold-dim);
+  background:rgba(196,153,58,0.04);
+  font-family:'Noto Serif JP',serif;
+  font-size:1.05rem;font-weight:200;color:var(--text-mid);
+  line-height:2.5;
+  text-align:justify;text-justify:inter-ideograph;
+  line-break:strict;
+}
+.result-trap strong{color:var(--gold);font-weight:300}
+
+/* LINE */
+.line-card{
+  background:var(--surface2);border:0.5px solid var(--border);
+  padding:2.4rem;text-align:center;
+}
+.line-tag{font-size:0.7rem;letter-spacing:0.38em;color:var(--text-dim);margin-bottom:0.9rem;text-transform:uppercase}
+.line-title{
+  font-family:'Noto Serif JP',serif;
+  font-size:1.1rem;font-weight:200;color:var(--text);
+  line-height:2.2;margin-bottom:0.6rem;
+}
+.line-body{
+  font-size:0.95rem;color:var(--text-dim);
+  line-height:2.2;margin-bottom:1.8rem;
+}
+.line-btn{
+  display:flex;align-items:center;justify-content:center;gap:0.7rem;
+  width:100%;background:#06C755;border:none;color:#fff;
+  font-family:'Noto Sans JP',sans-serif;font-size:1.05rem;
+  font-weight:300;letter-spacing:0.14em;padding:1.2rem;
+  cursor:pointer;text-decoration:none;
+  transition:background 0.25s,transform 0.2s;
+}
+.line-btn:hover{background:#05b34d;transform:translateY(-1px)}
+.line-btn svg{width:22px;height:22px;flex-shrink:0}
+.line-note{font-size:0.72rem;color:var(--text-dim);margin-top:0.9rem;letter-spacing:0.15em}
+
+footer{
+  border-top:0.5px solid var(--border);padding:3.5rem 2rem;
+  text-align:center;margin-top:8rem;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;color:var(--gold-dim);letter-spacing:0.3em;margin-bottom:0.4rem;
+}
+.footer-text{font-size:0.7rem;color:var(--text-dim);letter-spacing:0.25em}
+
+.fi{opacity:0;transform:translateY(16px);transition:opacity 0.85s ease,transform 0.85s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){
+  body{font-size:17px}
+  .hero{padding:3rem 1.5rem 4rem;min-height:70vh}
+  .copy-section{padding:3rem 1.5rem 4rem}
+  .diagnosis{padding:1rem 1.5rem 6rem}
+  .form-card,.result-card,.line-card{padding:1.8rem 1.3rem}
+  .date-input{font-size:1.7rem}
+  .bubble{width:185px;height:185px}
+  .result-num{font-size:5.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER（固定なし） -->
+<header class="site-header fi">
+  <span class="logo">N</span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag fi" style="transition-delay:0.05s">元政界専属 · 数字を視る者</p>
+  <h1 class="hero-title fi" style="transition-delay:0.15s">
+    あなたの<em>器</em>を、<br>知っているか。
+  </h1>
+  <div class="hero-rule fi" style="transition-delay:0.25s"></div>
+  <p class="hero-sub fi" style="transition-delay:0.35s">
+    富が「漏れる」のは、運が悪いのではない。<br>
+    器が歪み、流れが淀んでいるだけだ。
+  </p>
+</section>
+
+<!-- COPY -->
+<section class="copy-section">
+  <div class="copy-block">
+    <p>私は政界の裏で、当落を左右する<br>決断を導いてきた占師Nです。</p>
+    <p>スピリチュアルを信じない人間たちが、<br>それでも私のところに来た。<br>なぜか。<span class="copy-em">結果が出るからだ。</span><br>信じる必要はない。現実が動くから使う。</p>
+    <div class="copy-rule"></div>
+    <p>なぜあなたはまだお金に選ばれていないのか。<br><span class="copy-em">器の歪みを放置したまま、<br>外側だけを変え続けているからだ。</span></p>
+    <div class="copy-select">
+      <p style="margin-bottom:0.8rem">流れを止める歪み。</p>
+      <p style="margin-bottom:0.8rem">流れを遮断する歪み。</p>
+      <p style="margin-bottom:0">努力するほど遠ざかる、方向が逆の歪み。</p>
+    </div>
+    <p>どのパターンかは、<span class="copy-gold">数字を視れば分かる。</span></p>
+    <span class="copy-close">本気の方だけ、次に進んでほしい。</span>
+  </div>
+</section>
+
+<!-- DIAGNOSIS -->
+<section class="diagnosis">
+  <div class="diag-head">
+    <div class="diag-tag">金運の器 · 無料診断</div>
+    <h2 class="diag-title">あなたの器を、視る。</h2>
+  </div>
+
+  <div class="form-wrap">
+    <div class="form-card">
+      <label class="form-label">あなたの生年月日</label>
+      <div class="date-grid">
+        <div class="date-col">
+          <span class="date-sub">年</span>
+          <input class="date-input" type="number" id="inp-y" placeholder="1990" min="1900" max="2010" inputmode="numeric">
+        </div>
+        <div class="date-col">
+          <span class="date-sub">月</span>
+          <input class="date-input" type="number" id="inp-m" placeholder="01" min="1" max="12" inputmode="numeric">
+        </div>
+        <div class="date-col">
+          <span class="date-sub">日</span>
+          <input class="date-input" type="number" id="inp-d" placeholder="01" min="1" max="31" inputmode="numeric">
+        </div>
+      </div>
+      <button class="cal-toggle" onclick="toggleCal()">
+        <svg viewBox="0 0 16 16"><path d="M4 1v1H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-2V1h-1v1H5V1H4zm0 2h8v1H4V3zm-2 2h12v9H2V5zm2 2v1h1V7H4zm3 0v1h1V7H7zm3 0v1h1V7h-1zM4 10v1h1v-1H4zm3 0v1h1v-1H7zm3 0v1h1v-1h-1z"/></svg>
+        カレンダーから選ぶ
+      </button>
+      <div class="cal-picker" id="cal-picker">
+        <input type="date" id="cal-input" onchange="syncFromCal()">
+      </div>
+    </div>
+  </div>
+
+  <!-- BUBBLE -->
+  <div class="bubble-wrap" id="bubble-wrap">
+    <div class="bubble" id="bubble"
+         onmousedown="startPress(event)" onmouseup="endPress()" onmouseleave="endPress()"
+         ontouchstart="startPress(event)" ontouchend="endPress()" ontouchcancel="endPress()">
+      <div class="bubble-film" id="bubble-film"></div>
+      <div class="bubble-sheen"></div>
+      <div class="bubble-fill"><div class="bubble-fill-inner" id="bubble-fill-inner"></div></div>
+      <div class="bubble-glow" id="bubble-glow"></div>
+      <div class="bubble-text">
+        <div class="bubble-label">あなたの器を<br>視る</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-section">
+    <div class="result-card">
+      <div class="result-top">
+        <div class="result-num" id="r-num">—</div>
+        <div>
+          <div class="result-name" id="r-name">—</div>
+          <div class="result-sub" id="r-sub">—</div>
+        </div>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-body" id="r-body">—</div>
+      <div class="result-trap" id="r-trap">—</div>
+    </div>
+    <div class="line-card">
+      <p class="line-tag">続きはこちら</p>
+      <p class="line-title" id="r-line-title">—</p>
+      <p class="line-body">
+        Nは今、生年月日と悩みから<br>
+        器と流れを無料で視ている。<br>
+        枠には限りがある。
+      </p>
+      <a href="https://lin.ee/p6JPuOG" class="line-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        あなたの流れを知る
+      </a>
+      <p class="line-note">無料 · 枠に限りあり</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">N</div>
+  <p class="footer-text">数字を視る者</p>
+</footer>
+
+<script>
+const V={
+  1:{name:"先駆者の器",sub:"— The Pioneer —",
+    body:`あなたの中に、誰にも合わせられない<br>何かがある。<br><br>それを表に出せている人もいる。<br>ずっと抑えてきた人もいる。<br>どちらであっても、この器の本質は変わらない。<br><br>あなたは本来、<span class="result-gold">群れの中では機能しない人間だ。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>先駆者の器は、自分の速度で動けないとき——<br>内側から腐食が始まる。<br>動いているのに富が残らない。<br>あるいは、動けないまま時間だけが過ぎる。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  2:{name:"架け橋の器",sub:"— The Bridge —",
+    body:`あなたは、場の空気を読む前に、すでに感じている。<br><br>言葉にならない違和感。誰かの本音。<br>その場に漂う緊張。<br>あなたにはそれが、自然と入ってくる。<br><br><span class="result-gold">それを力だと思ったことも、<br>呪いだと思ったことも、両方あるはずだ。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>架け橋の器は、両側に引っ張られたとき——<br>静かに、気づかないうちに割れていく。<br>富が来ない理由を外に探しているうちは、<br>何も変わらない。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  3:{name:"創造の器",sub:"— The Creator —",
+    body:`あなたの頭の中には、常に何かが動いている。<br><br>アイデア、言葉、イメージ。<br>それが溢れて止まらない人もいる。<br>内側にあるのに、うまく出せないと<br>感じている人もいる。<br><span class="result-gold">どちらも、この器の持ち主だ。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>創造の器は、外に出さないとき——<br>内側で腐り始める。<br>形にならないまま積み上がった<br>アイデアの残骸が、流れを塞ぐ。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  4:{name:"礎の器",sub:"— The Foundation —",
+    body:`あなたは、積み上げることを知っている。<br><br>手を抜かない。手順を飛ばさない。<br>それが正しいと、骨の髄までわかっている。<br><span class="result-gold">周囲が近道を選ぶ中で、<br>あなたは地道に続けてきた。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>礎の器は、正しく積み上げているのに<br>富が残らないとき——<br>その重さで、自分自身が沈んでいく。<br>真面目であることが、最大の足枷になる。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  5:{name:"変革の器",sub:"— The Agent of Change —",
+    body:`あなたは、同じ場所に留まることができない。<br><br>環境を変え、人を変え、やり方を変えてきた。<br>「飽き性」と言われたことがあるかもしれない。<br><span class="result-gold">違う。この器は、<br>動くことでしか機能しない構造をしている。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>変革の器は、目的のない変化を<br>繰り返すとき——底が砕ける。<br>動き続けているのに、富が積み上がらない。<br>変えるべきものを、まだ変えていないからだ。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  6:{name:"守護の器",sub:"— The Guardian —",
+    body:`あなたは、誰かのためなら動ける。<br><br>自分のためだけでは動けないのに、<br>守るべき人間ができた瞬間、力が湧く。<br><span class="result-gold">その感覚に、覚えがあるはずだ。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>守護の器は、自分を後回しにし続けるとき——<br>静かに、確実に歪んでいく。<br>与え続けているのに、<br>なぜか自分の手元に何も残らない。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  7:{name:"洞察の器",sub:"— The Seer —",
+    body:`あなたは、表面を信じない。<br><br>言葉の裏を読む。構造を見る。本質を探る。<br>それが自然にできる人もいる。<br>考えすぎて疲れると感じている人もいる。<br><span class="result-gold">どちらも、この器の持ち主だ。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>洞察の器は、考え続けて動けないとき——<br>深く掘った穴に、自分が落ちる。<br>理解は深いのに、現実が動かない。<br>知ることと動くことが、分断されている。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  8:{name:"権力の器",sub:"— The Sovereign —",
+    body:`あなたは、スケールの大きな話に引き寄せられる。<br><br>小さくまとまることへの、本能的な拒絶がある。<br><span class="result-gold">表に出している人もいる。<br>封印してきた人もいる。<br>どちらも、この器の持ち主だ。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>権力の器は、この9つの中で最も大きい。<br>しかし器が大きいほど、<br>歪んだときの損失も最大になる。<br>富を掴みかけては、手の中から消える。<br>その繰り返しに、心当たりはないか。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"},
+  9:{name:"完成の器",sub:"— The Completionist —",
+    body:`あなたは、全体を見ることができる。<br><br>一つの物事だけでなく、<br>その先、その背景、その意味まで。<br><span class="result-gold">視野が広すぎて、<br>かえって動けなくなることもある。</span>`,
+    trap:`しかし、この器には<strong>致命的な罠</strong>がある。<br><br>完成の器は、手放せないとき——循環が止まる。<br>「もう少し」「まだ足りない」。<br>その感覚が、流れの出口を塞ぐ。<br>富は来ている。ただ、出て行けずに淀んでいる。<br><br>その理由を、あなたはまだ知らない。`,
+    line:"あなたの器の流れが、どこで詰まっているのか。"}
+};
+
+function reduce(n){while(n>9)n=String(n).split('').reduce((s,d)=>s+parseInt(d),0);return n}
+function calcNum(){
+  const y=parseInt(document.getElementById('inp-y').value)||0;
+  const m=parseInt(document.getElementById('inp-m').value)||0;
+  const d=parseInt(document.getElementById('inp-d').value)||0;
+  if(!y||!m||!d||y<1900||y>2010||m<1||m>12||d<1||d>31)return null;
+  const s=(String(y)+String(m).padStart(2,'0')+String(d).padStart(2,'0')).split('').reduce((a,c)=>a+parseInt(c),0);
+  return reduce(s);
+}
+function showResult(num){
+  const v=V[num];
+  document.getElementById('r-num').textContent=num;
+  document.getElementById('r-name').textContent=v.name;
+  document.getElementById('r-sub').textContent=v.sub;
+  document.getElementById('r-body').innerHTML=v.body;
+  document.getElementById('r-trap').innerHTML=v.trap;
+  document.getElementById('r-line-title').textContent=v.line;
+  const rs=document.getElementById('result-section');
+  rs.style.display='block';
+  setTimeout(()=>rs.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function toggleCal(){document.getElementById('cal-picker').classList.toggle('open')}
+function syncFromCal(){
+  const val=document.getElementById('cal-input').value;
+  if(!val)return;
+  const[y,m,d]=val.split('-');
+  document.getElementById('inp-y').value=parseInt(y);
+  document.getElementById('inp-m').value=parseInt(m);
+  document.getElementById('inp-d').value=parseInt(d);
+}
+
+let pressInterval=null,pressProgress=0;
+const PRESS_DURATION=1500;
+function startPress(e){
+  e.preventDefault();
+  if(pressInterval)return;
+  pressProgress=0;
+  const start=Date.now();
+  pressInterval=setInterval(()=>{
+    pressProgress=Math.min(1,(Date.now()-start)/PRESS_DURATION);
+    updateBubble(pressProgress);
+    if(pressProgress>=1){clearInterval(pressInterval);pressInterval=null;triggerBurst()}
+  },16);
+}
+function endPress(){
+  if(pressProgress>=1)return;
+  if(pressInterval){clearInterval(pressInterval);pressInterval=null}
+  pressProgress=0;updateBubble(0);
+}
+function updateBubble(p){
+  const r=Math.round(p*100);
+  document.getElementById('bubble-fill-inner').style.background=
+    `radial-gradient(circle at 50% 50%, rgba(196,153,58,0.28) ${r}%, rgba(196,153,58,0.03) ${r}%)`;
+  const ga=p*0.42;
+  document.getElementById('bubble-glow').style.background=
+    `radial-gradient(circle at 50% 50%, rgba(196,153,58,${ga}) 0%, rgba(196,153,58,${ga*0.2}) 50%, rgba(196,153,58,0) 72%)`;
+  document.getElementById('bubble-film').style.borderColor=`rgba(196,153,58,${0.5+p*0.45})`;
+}
+function triggerBurst(){
+  const num=calcNum();
+  if(!num){
+    ['inp-y','inp-m','inp-d'].forEach(id=>{
+      const el=document.getElementById(id);
+      el.classList.add('error');
+      setTimeout(()=>el.classList.remove('error'),1200);
+    });
+    pressProgress=0;updateBubble(0);return;
+  }
+  spawnParticles();
+  const b=document.getElementById('bubble');
+  b.classList.add('bursting');
+  setTimeout(()=>{b.style.display='none';showResult(num)},420);
+}
+function spawnParticles(){
+  const b=document.getElementById('bubble');
+  const w=document.getElementById('bubble-wrap');
+  const br=b.getBoundingClientRect(),wr=w.getBoundingClientRect();
+  const cx=br.left-wr.left+br.width/2,cy=br.top-wr.top+br.height/2;
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const angle=(i/16)*Math.PI*2+Math.random()*0.3;
+    const dist=70+Math.random()*55;
+    p.style.cssText=`width:${3+Math.random()*5}px;height:${3+Math.random()*5}px;background:rgba(196,153,58,${0.4+Math.random()*0.4});left:${cx}px;top:${cy}px;--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;animation-delay:${Math.random()*0.08}s`;
+    w.appendChild(p);setTimeout(()=>p.remove(),750);
+  }
+}
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}});
+},{threshold:0.08});
+document.querySelectorAll('.fi,.copy-block,.diag-head,.form-wrap,.bubble-wrap').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
